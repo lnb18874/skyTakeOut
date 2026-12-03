@@ -63,4 +63,11 @@ public interface OrderMapper {
      * @return
      */
     Double sumByMap(Map map);
+
+    /**
+     * 按日期分组统计订单总金额（营业额），避免报表逐日多次查询（N+1）
+     * @param map 需包含 begin、end（左闭右开）、status
+     * @return 每行含 date(yyyy-MM-dd) 与 turnover，仅返回有订单的日期
+     */
+    List<Map<String, Object>> sumGroupByDate(Map map);
 }
